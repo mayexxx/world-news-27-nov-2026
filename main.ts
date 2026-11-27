@@ -1,7 +1,7 @@
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 
-const image = fs.readFileSync('./entry.png');
+const image = fs.readFileSync(new URL('./entry.png', import.meta.url));
 const signature = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
 
 if (image.length > 1024 * 1024) throw new Error('Image exceeds 1 MiB');
